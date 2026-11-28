@@ -1,5 +1,7 @@
 # Veritas: Citation-Verified Enterprise RAG + Evals + LLMOps
 
+**Live Demo:** https://veritas-rag-evals.onrender.com | **CI/CD:** Passing (`pytest` + GitHub Actions)
+
 Production-grade Retrieval-Augmented Generation (RAG) system built for high-stakes compliance, featuring **Role-Based Access Control (RBAC)**, **pre-LLM PII Redaction**, **Strict Citation & Abstention Gates**, **SQLite LLMOps Observability**, and a **GitHub Actions CI/CD Regression Gate**.
 
 ## Architecture
