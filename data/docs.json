@@ -1,0 +1,26 @@
+[
+  {
+    "id": "FIN-001",
+    "role": "finance",
+    "title": "Q4 Expense & Reimbursement Policy",
+    "text": "Employees may expense up to $75/day for meals during client travel. Receipts are mandatory for any expense over $25. Expense reports must be submitted within 14 days of travel completion. Contact finance-audit@veritascorp.com for exceptions."
+  },
+  {
+    "id": "HR-001",
+    "role": "hr",
+    "title": "Executive Compensation & Severance Guidelines",
+    "text": "VP-level executives receive 6 months of base salary severance upon involuntary termination without cause. Restricted Stock Units (RSUs) accelerate by 25% upon change of control. For confidential HR inquiries, contact sarah.jenkins@veritascorp.com or 415-555-0192."
+  },
+  {
+    "id": "ENG-001",
+    "role": "engineering",
+    "title": "Production Deployment & Incident SLA",
+    "text": "All production deployments require two approving code reviews and a passing CI/CD regression gate. Sev-1 incidents must be acknowledged within 15 minutes and mitigated within 4 hours. Database migrations must be backward-compatible."
+  },
+  {
+    "id": "SEC-001",
+    "role": "public",
+    "title": "Data Classification & Password Policy",
+    "text": "All employees must use hardware MFA for production access. Passwords must be at least 16 characters. Customer PII must never be sent to unapproved external APIs without prior redaction."
+  }
+]
