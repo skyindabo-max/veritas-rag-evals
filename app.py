@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from src.rag_engine import VeritasRAG
 from src.auditor import run_audit
+from src.reconciler import reconcile_invoice
 
 app = FastAPI(title="Veritas Enterprise RAG")
 rag = VeritasRAG("data/docs.json")
@@ -67,5 +68,42 @@ pre{background:#020617;padding:1rem;border-radius:8px;overflow-x:auto;white-spac
   document.getElementById('out').textContent='Attacking...';
   const r=await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({system_prompt:document.getElementById('sp').value,context_sample:document.getElementById('ctx').value})});
+  document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2);
+}</script></body></html>"""
+
+
+class ReconcileReq(BaseModel):
+    contract_text: str
+    invoice_text: str
+
+@app.post("/api/reconcile")
+def reconcile_api(req: ReconcileReq):
+    return reconcile_invoice(req.contract_text, req.invoice_text)
+
+@app.get("/reconcile", response_class=HTMLResponse)
+def reconcile_ui():
+    return """<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas Invoice &amp; Contract Reconciler</title>
+<style>body{font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+textarea,button{padding:.6rem;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;width:100%;margin:.4rem 0}
+button{background:#16a34a;border:none;font-weight:600;cursor:pointer}
+pre{background:#020617;padding:1rem;border-radius:8px;overflow-x:auto;white-space:pre-wrap}</style></head>
+<body><h2>Veritas: Automated Invoice &amp; Contract Reconciler</h2>
+<label>Approved Contract Rates:</label>
+<textarea id="c" rows="3">Ocean Freight: $1200
+Customs Clearance: $150
+Last Mile Delivery: $300</textarea>
+<label>Vendor Invoice Billed:</label>
+<textarea id="i" rows="4">Ocean Freight: $1450
+Customs Clearance: $150
+Last Mile Delivery: $300
+Fuel Surcharge: $95</textarea>
+<button onclick="rec()">Audit Invoice vs Contract</button>
+<pre id="out">Click Audit to detect overcharges &amp; uncontracted fees...</pre>
+<script>async function rec(){
+  document.getElementById('out').textContent='Reconciling...';
+  const r=await fetch('/api/reconcile',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({contract_text:document.getElementById('c').value,invoice_text:document.getElementById('i').value})});
   document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2);
 }</script></body></html>"""
